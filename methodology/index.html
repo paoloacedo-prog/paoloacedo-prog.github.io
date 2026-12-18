@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology and Sources: How We Calculate What to Wear</title>
+<meta name="description" content="Data sources, licences, formulas and limits behind every temperature, rain and clothing suggestion on Dress The Weather.">
+<link rel="canonical" href="https://paoloacedo-prog.github.io/methodology/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f5b'/%3E%3Cpath d='M9 10h14l-2 13H11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="Methodology and Sources: How We Calculate What to Wear">
+<meta property="og:description" content="Data sources, licences, formulas and limits behind every temperature, rain and clothing suggestion on Dress The Weather.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paoloacedo-prog.github.io/methodology/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paoloacedo-prog.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://paoloacedo-prog.github.io/methodology/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Dress The Weather</a>
+<nav><a href="/what-to-wear/month/january/">January</a><a href="/what-to-wear/month/february/">February</a><a href="/what-to-wear/month/march/">March</a><a href="/methodology/">Methodology</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>Methodology</span></nav>
+<h1>Methodology and sources</h1>
+<p class="lead">Every number on this site comes from a public dataset or a published formula. Nothing here is a reader review or a personal anecdote.</p>
+<h2>Data sources</h2>
+<ul>
+<li><b>Cities and coordinates:</b> <a href="https://www.geonames.org/">GeoNames</a> (<code>cities15000</code> file), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><b>Climate:</b> <a href="https://power.larc.nasa.gov/">NASA POWER</a> daily point data (API v2.10.5), derived from NASA MERRA-2 reanalysis and POWER, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> according to the project. We use daily values from 2016 to 2025, downloaded 2026-12-18. This site is not endorsed by NASA.</li>
+<li><b>Daylight:</b> calculated from latitude and the day of year (solar declination, sunrise equation, mid-month day).</li>
+</ul>
+<h2>How the figures are built</h2>
+<ul>
+<li><b>Average high and low:</b> the mean of daily maximum and minimum 2 m air temperature over all days of that month in 2016 to 2025.</li>
+<li><b>Rainy days and rainfall:</b> days with at least 1 mm of corrected precipitation, and the average monthly total.</li>
+<li><b>Wind and humidity:</b> mean daily wind at 10 m and mean relative humidity at 2 m.</li>
+<li><b>UV index:</b> calculated, not measured. It is the approximate clear-sky UV index at solar noon for the 15th of the month, from the sun's height at that latitude (UVI = 12.5 x cos(zenith angle)^2.42, standard ozone, sea level). Cloud lowers it and altitude or a thin ozone layer raises it. We did not use the satellite UV values in the weather dataset because they read far too low for sunny places.</li>
+<li><b>Feels like:</b> wind chill (Environment Canada and US National Weather Service formula) at 10 °C or below with wind above 4.8 km/h. Otherwise the Australian Bureau of Meteorology apparent temperature formula, with vapour pressure taken from the dew point implied by the daily mean temperature and humidity, so the afternoon value is not overstated.</li>
+</ul>
+<h2>How clothing suggestions are chosen</h2>
+<p>The afternoon feels-like temperature picks one of eight bands: very hot (33°C and above), hot (28 to 33), warm (23 to 28), mild (18 to 23), cool (13 to 18), chilly (8 to 13), cold (2 to 8) and freezing (below 2). Each band has fixed lists of tops, bottoms, outer layers, shoes and accessories for women and men. Extra rules then add rain gear (by rainy days), a wind layer (average wind of 19 km/h or more), sun protection (midday UV), breathable fabrics (humidity of 75% or more with highs of 26°C or more), evening layers (when nights are 10°C cooler than days) and notes on short or long daylight.</p>
+<p>The paragraph on each page is written by rules from that city and month: its temperature rank within the year, the change from the previous and next month, rain, wind, season, daylight and its rank among the cities in the guide.</p>
+<h2>Limits you should know</h2>
+<ul>
+<li>The climate data comes from a global grid of roughly 50 km, not from a weather station. Near coasts and hills, a city centre can differ by a few degrees. In our checks the grid tends to run a little warm at night in coastal cities.</li>
+<li>These are averages. Any single day can be hotter, colder or wetter. Check a forecast before you travel.</li>
+<li>Clothing suggestions are general options. They do not cover local dress customs, religious sites or activities such as hiking or skiing.</li>
+<li>Rainy-day counts depend on the 1 mm threshold and the grid, so they can differ from local station records.</li>
+</ul>
+<h2>Corrections</h2>
+<p>If you find a figure that looks wrong, tell us which page and which number. We regenerate the whole site from the data, so a fix to a rule corrects every page at once.</p>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Weather figures are typical conditions for 2016 to 2025 from <a href="https://power.larc.nasa.gov/">NASA POWER</a> (CC BY 4.0). City data from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Not endorsed by NASA or GeoNames. Daylight is calculated from latitude.</p>
+<p><a href="/methodology/">Methodology and sources</a> &middot; <a href="/privacy/">Privacy</a> &middot; Updated 2026-12-18</p>
+</div></footer>
+</body>
+</html>
